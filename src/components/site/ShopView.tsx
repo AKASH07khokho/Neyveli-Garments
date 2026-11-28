@@ -23,8 +23,8 @@ export function ShopView({ title, subtitle, gender, search, onChange }: {
   if (gender) f.gender = gender;
   const list = filterProducts(PRODUCTS, f);
   const max = search.max ?? 5000;
-  const set = (patch: Partial<ShopSearch>) => {
-    const next: ShopSearch = { ...search, ...patch };
+  const set = (patch: { [K in keyof ShopSearch]?: ShopSearch[K] | undefined }) => {
+    const next = { ...search, ...patch } as ShopSearch;
     (Object.keys(next) as (keyof ShopSearch)[]).forEach((k) => { if (next[k] === undefined || next[k] === "") delete next[k]; });
     onChange(next);
   };
